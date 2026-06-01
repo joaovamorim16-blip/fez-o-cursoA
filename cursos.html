@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclui + – Cursos</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--green:#0e689c;--green-light:#0e689c;--green-pale:#c2d7e0;--green-mid:#ffffff;--text:#000d2b;--muted:#0e689c;--white:#fff;--cream:#f7faf8;--border:#0e689c;}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"DM Sans",sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+  nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:68px;background:var(--white);border-bottom:1px solid var(--border);box-shadow:0 2px 12px rgba(30,110,69,.06);}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .logo-icon{width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;}
+  .logo-text strong{display:block;font-family:"Fraunces",serif;font-size:1rem;font-weight:700;color:var(--green);}
+  .logo-text span{font-size:.72rem;color:var(--muted);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{text-decoration:none;font-size:.88rem;font-weight:500;color:var(--text);transition:color .2s;padding-bottom:3px;border-bottom:2px solid transparent;}
+  .nav-links a:hover,.nav-links a.active{color:var(--green);border-bottom-color:var(--green);}
+  .nav-actions{display:flex;align-items:center;gap:14px;}
+  .btn-outline{padding:8px 18px;border:1.5px solid var(--green);border-radius:50px;background:none;font-size:.85rem;font-weight:600;color:var(--green);cursor:pointer;transition:all .2s;}
+  .btn-outline:hover{background:var(--green-pale);}
+  .btn-solid{padding:9px 22px;background:var(--green);border:none;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--white);cursor:pointer;transition:background .2s,transform .15s;text-decoration:none;display:inline-block;}
+  .btn-solid:hover{background:var(--green-light);transform:translateY(-1px);}
+  .btn-hero{padding:14px 30px;border-radius:50px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;}
+  .btn-primary{background:var(--green);color:var(--white);border:none;}
+  .btn-primary:hover{background:var(--green-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(30,110,69,.25);}
+  .btn-secondary{background:none;color:var(--green);border:1.5px solid var(--green-mid);}
+  .btn-secondary:hover{background:var(--green-pale);}
+  .page-hero{background:var(--cream);padding:5rem 5vw 4rem;position:relative;overflow:hidden;}
+  .page-hero::before{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,var(--green-mid) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+  .page-hero-inner{max-width:680px;position:relative;z-index:1;}
+  .section-tag{display:inline-block;background:var(--green-pale);color:var(--green);font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:.9rem;}
+  .section-title{font-family:"Fraunces",serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;line-height:1.15;margin-bottom:1rem;}
+  .section-desc{font-size:.97rem;color:var(--muted);line-height:1.6;max-width:520px;}
+  h1.page-h1{font-family:"Fraunces",serif;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:900;line-height:1.08;margin-bottom:1rem;}
+  h1.page-h1 em{font-style:normal;color:var(--green);}
+  .page-sub{font-size:1.05rem;color:var(--muted);line-height:1.65;max-width:540px;margin-bottom:2rem;}
+  section{padding:5rem 5vw;}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+  .card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(30,110,69,.14);}
+  .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+  .card-icon{height:120px;display:flex;align-items:center;justify-content:center;font-size:52px;}
+  .card-body{padding:20px;}
+  .card-tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:6px;}
+  .card-title{font-family:"Fraunces",serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;}
+  .card-desc{font-size:.83rem;color:var(--muted);line-height:1.55;}
+  .card-meta{display:flex;gap:12px;font-size:.78rem;color:var(--muted);margin-top:10px;}
+  .alt-bg{background:var(--cream);}
+  .green-bg{background:var(--green);}
+  .green-bg .section-title,.green-bg h2{color:var(--white);}
+  .green-bg .section-desc,.green-bg p{color:rgba(255,255,255,.8);}
+  .green-bg .section-tag{background:rgba(255,255,255,.15);color:var(--white);}
+  .info-list{display:flex;flex-direction:column;gap:1.4rem;margin-top:2rem;}
+  .info-item{display:flex;gap:1.2rem;align-items:flex-start;}
+  .info-num{width:44px;height:44px;flex-shrink:0;background:var(--green);border-radius:14px;display:flex;align-items:center;justify-content:center;font-family:"Fraunces",serif;font-size:1.1rem;font-weight:800;color:var(--white);}
+  .info-body h4{font-size:.95rem;font-weight:700;margin-bottom:4px;}
+  .info-body p{font-size:.85rem;color:var(--muted);line-height:1.55;}
+  .visual-box{background:linear-gradient(135deg,var(--green-pale),var(--green-mid));border-radius:28px;height:320px;display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 12px 40px rgba(30,110,69,.15);}
+  .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1.2rem;}
+  .form-group label{font-size:.85rem;font-weight:600;color:var(--text);}
+  .form-group input,.form-group textarea,.form-group select{padding:12px 16px;border:1.5px solid var(--border);border-radius:12px;font-family:"DM Sans",sans-serif;font-size:.9rem;color:var(--text);background:var(--white);transition:border-color .2s;resize:vertical;}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{outline:none;border-color:var(--green);}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:start;}
+  .contact-info{display:flex;flex-direction:column;gap:1.2rem;}
+  .contact-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:center;}
+  .contact-card-icon{width:44px;height:44px;background:var(--green-pale);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
+  .contact-card strong{display:block;font-size:.9rem;font-weight:600;}
+  .contact-card span{font-size:.8rem;color:var(--muted);}
+  .event-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;display:flex;transition:transform .2s,box-shadow .2s;}
+  .event-card:hover{transform:translateX(6px);box-shadow:0 8px 30px rgba(30,110,69,.12);}
+  .event-date{background:var(--green);color:var(--white);width:80px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;}
+  .event-date .day{font-family:"Fraunces",serif;font-size:2rem;font-weight:900;line-height:1;}
+  .event-date .month{font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;opacity:.8;}
+  .event-body{padding:20px;flex:1;}
+  .event-title{font-family:"Fraunces",serif;font-size:1.05rem;font-weight:700;margin-bottom:6px;}
+  .event-meta{font-size:.8rem;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap;}
+  .events-list{display:flex;flex-direction:column;gap:1rem;}
+  .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.5rem;margin-top:2rem;}
+  .team-card{text-align:center;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:28px 20px;transition:transform .2s;}
+  .team-card:hover{transform:translateY(-4px);}
+  .team-avatar{width:72px;height:72px;border-radius:50%;background:var(--green-pale);font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+  .team-name{font-weight:700;font-size:.95rem;margin-bottom:4px;}
+  .team-role{font-size:.78rem;color:var(--muted);}
+  footer{background:var(--text);color:rgba(255,255,255,.75);padding:3.5rem 5vw 2rem;}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem;}
+  .footer-brand .logo-text strong{color:var(--white);}
+  .footer-brand .logo-text span{color:rgba(255,255,255,.5);}
+  .footer-tagline{font-size:.85rem;color:rgba(255,255,255,.55);margin-top:10px;line-height:1.6;}
+  footer h5{font-size:.85rem;font-weight:700;color:var(--white);margin-bottom:14px;}
+  footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+  footer ul li a{text-decoration:none;font-size:.83rem;color:rgba(255,255,255,.55);transition:color .2s;}
+  footer ul li a:hover{color:var(--white);}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:rgba(255,255,255,.4);flex-wrap:wrap;gap:.5rem;}
+  @media(max-width:900px){.grid-2{grid-template-columns:1fr;}.contact-grid{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.nav-links{display:none;}.form-row{grid-template-columns:1fr;}.footer-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="logo"><div class="logo-icon">🤍</div><div class="logo-text"><strong>Inclui+</strong><span></span></div></a>
+  <ul class="nav-links"><li><a href="index.html">Início</a></li><li><a href="sobre.html">Sobre</a></li><li><a href="cursos.html" class="active">Cursos</a></li><li></a></li><li><a href="eventos.html">Eventos</a></li><li><a href="contato.html"></a></li></ul>
+  <div class="nav-actions"><button class="btn-outline">♿ Acessibilidade</button>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-inner">
+    
+    <h1 class="page-h1">Aprenda no seu <em>ritmo</em>, do seu jeito</h1>
+    <p class="page-sub">Todos os cursos são pensados para iniciantes. Turmas pequenas, material em letra grande e professores com muita paciência. Presencial em São Paulo ou online.</p>
+  </div>
+</div>
+
+<!-- ESTILOS DOS CARDS ANIMADOS E TELA DE EXPLICAÇÃO -->
+<style>
+/* ── CARDS ── */
+.cursos-section { padding: 5rem 5vw; }
+.cursos-section.alt-bg { background: var(--cream); }
+
+.curso-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.8rem;
+  margin-top: 2rem;
+}
+
+.curso-card {
+  background: var(--white);
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), box-shadow 0.35s ease, border-color 0.25s;
+  outline: none;
+  display: flex;
+  flex-direction: column;
+}
+.curso-card:hover {
+  transform: translateY(-12px) scale(1.025);
+  box-shadow: 0 28px 70px rgba(14,104,156,.2);
+  border-color: var(--green);
+}
+.curso-card:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 4px;
+}
+
+/* Pulso suave chamando atenção */
+@keyframes pulso {
+  0%, 100% { box-shadow: 0 4px 20px rgba(14,104,156,.08); }
+  50% { box-shadow: 0 8px 32px rgba(14,104,156,.22); }
+}
+.curso-card { animation: pulso 3.5s ease-in-out infinite; }
+.curso-card:hover { animation: none; }
+
+.curso-card-header {
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+/* Brilho ao hover */
+.curso-card-header::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  left: -60%;
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255,255,255,.6) 0%, transparent 65%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.curso-card:hover .curso-card-header::before { opacity: 1; }
+
+/* Emoji flutua no hover */
+.curso-card-emoji {
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  position: relative;
+  z-index: 1;
+}
+.curso-card:hover .curso-card-emoji { transform: scale(1.18) rotate(-5deg); }
+
+.curso-card-body {
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.curso-card-nivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-pale);
+  color: var(--green);
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 12px;
+  width: fit-content;
+}
+
+.curso-card-title {
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.curso-card-resumo{
+  font-size:.84rem;
+  line-height:1.5;
+  color:#6b7b74;
+
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+
+.curso-card-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-pale);
+  border-radius: 16px;
+  padding: 12px 16px;
+  transition: background 0.25s;
+}
+.curso-card:hover .curso-card-cta {
+  background: var(--green);
+}
+.curso-card-cta-text {
+  font-size: .88rem;
+  font-weight: 700;
+  color: var(--green);
+  transition: color 0.25s;
+  flex: 1;
+}
+.curso-card:hover .curso-card-cta-text { color: #fff; }
+.curso-card-cta-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), color 0.25s;
+  color: var(--green);
+}
+.curso-card:hover .curso-card-cta-arrow { transform: translateX(5px); color: #fff; }
+
+/* ── TELA EXPLICAÇÃO (ocupa tela toda) ── */
+.explicacao-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: var(--white);
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(.16,1,.3,1);
+  display: flex;
+  flex-direction: column;
+}
+.explicacao-overlay.open {
+  transform: translateX(0);
+}
+
+/* Barra superior com botão voltar */
+.exp-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1.5px solid var(--border);
+  padding: 16px 5vw;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.btn-voltar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 13px 26px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+.btn-voltar:hover { background: #0a5280; transform: translateX(-4px); }
+.exp-topbar-nome {
+  font-size: .9rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* Hero da explicação */
+.exp-hero {
+  padding: 3.5rem 5vw 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  background: var(--cream);
+  border-bottom: 1.5px solid var(--border);
+}
+.exp-emoji-grande {
+  width: 110px;
+  height: 110px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  flex-shrink: 0;
+  box-shadow: 0 12px 40px rgba(14,104,156,.15);
+  animation: popIn .5s .1s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popIn {
+  from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  to   { transform: scale(1) rotate(0); opacity: 1; }
+}
+.exp-hero-texto {
+  flex: 1;
+  min-width: 240px;
+  animation: deslizaUp .45s .08s ease both;
+}
+@keyframes deslizaUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+.exp-nivel-badge {
+  display: inline-block;
+  background: var(--green-pale);
+  color: var(--green);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 50px;
+  margin-bottom: .8rem;
+}
+.exp-titulo {
+  font-family: "Fraunces", serif;
+  font-size: clamp(1.9rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.08;
+  margin-bottom: .7rem;
+}
+.exp-intro {
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 580px;
+}
+
+/* Conteúdo explicativo */
+.exp-conteudo {
+  padding: 3rem 5vw 5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  animation: deslizaUp .5s .18s ease both;
+}
+.exp-conteudo h2 {
+  font-family: "Fraunces", serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 1.6rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.exp-topicos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  flex: 1;
+}
+.exp-topico {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 26px 28px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: border-color 0.25s, transform 0.25s;
+  animation: deslizaUp .4s ease both;
+}
+@media(max-width: 700px) {
+  .exp-topicos { grid-template-columns: 1fr; }
+}
+.exp-topico:hover {
+  border-color: var(--green);
+  transform: translateY(-4px);
+}
+.exp-topico-num {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  background: var(--green);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Fraunces", serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #fff;
+}
+.exp-topico-corpo h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+.exp-topico-corpo p {
+  font-size: .9rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Stagger animações dos tópicos */
+.exp-topico:nth-child(1) { animation-delay: .15s; }
+.exp-topico:nth-child(2) { animation-delay: .22s; }
+.exp-topico:nth-child(3) { animation-delay: .29s; }
+.exp-topico:nth-child(4) { animation-delay: .36s; }
+.exp-topico:nth-child(5) { animation-delay: .43s; }
+.exp-topico:nth-child(6) { animation-delay: .50s; }
+
+/* Rodapé da tela */
+.exp-rodape {
+  padding: 3rem 5vw;
+  background: var(--cream);
+  border-top: 1.5px solid var(--border);
+  text-align: center;
+}
+.exp-rodape p {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+.btn-participar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  padding: 15px 32px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-participar:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(14,104,156,.28); }
+
+@media(max-width: 600px) {
+  .exp-hero { gap: 1.5rem; }
+  .exp-topico { padding: 20px; gap: 14px; }
+  .exp-topico-num { width: 38px; height: 38px; font-size: 1rem; }
+}
+</style>
+
+<!-- SEÇÃO INICIANTE -->
+<section class="cursos-section alt-bg">
+  <div class="section-tag">Para começar</div>
+  <h2 class="section-title">Primeiros passos</h2>
+  <p class="section-desc" style="margin-bottom:0">Toque em qualquer cartão para aprender mais sobre o assunto.</p>
+  <div class="curso-grid">
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre o celular" onclick="abrirExplicacao('celular')" onkeydown="if(event.key==='Enter')abrirExplicacao('celular')">
+      <div class="curso-card-header" style="background:#e8f5ee;"><span class="curso-card-emoji">📱</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para começar</div>
+        <div class="curso-card-title">Como usar o celular</div>
+        <p class="curso-card-resumo">O celular parece complicado no começo, mas você vai ver que é mais simples do que parece. Aqui você descobre como ligar, desligar, ajustar o volume e muito mais.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre WhatsApp" onclick="abrirExplicacao('whatsapp')" onkeydown="if(event.key==='Enter')abrirExplicacao('whatsapp')">
+      <div class="curso-card-header" style="background:#fef3e2;"><span class="curso-card-emoji">💬</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para começar</div>
+        <div class="curso-card-title">WhatsApp e videochamadas</div>
+        <p class="curso-card-resumo">Falar com a família mesmo estando longe é possível! Veja como mandar mensagens, áudios e até ver o rosto de quem você ama pelo celular.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre fotos" onclick="abrirExplicacao('fotos')" onkeydown="if(event.key==='Enter')abrirExplicacao('fotos')">
+      <div class="curso-card-header" style="background:#fce8f3;"><span class="curso-card-emoji">📷</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para começar</div>
+        <div class="curso-card-title">Tirar e guardar fotos</div>
+        <p class="curso-card-resumo">O celular é uma câmera incrível! Aprenda a tirar boas fotos, onde elas ficam guardadas e como mandar para os filhos ou netos pelo WhatsApp.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEÇÃO INTERMEDIÁRIO -->
+<section class="cursos-section">
+  <div class="section-tag">Indo mais longe</div>
+  <h2 class="section-title">Mais facilidades no dia a dia</h2>
+  <p class="section-desc" style="margin-bottom:0">Toque em qualquer cartão para aprender mais sobre o assunto.</p>
+  <div class="curso-grid">
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre internet" onclick="abrirExplicacao('internet')" onkeydown="if(event.key==='Enter')abrirExplicacao('internet')">
+      <div class="curso-card-header" style="background:#e8f0fe;"><span class="curso-card-emoji">🌐</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Indo mais longe</div>
+        <div class="curso-card-title">Navegar na internet com segurança</div>
+        <p class="curso-card-resumo">A internet é enorme e cheia de informações úteis. Mas também tem golpes. Aqui você aprende a pesquisar com segurança e a reconhecer mensagens suspeitas.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre banco digital" onclick="abrirExplicacao('banco')" onkeydown="if(event.key==='Enter')abrirExplicacao('banco')">
+      <div class="curso-card-header" style="background:#fff3e0;"><span class="curso-card-emoji">💳</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Indo mais longe</div>
+        <div class="curso-card-title">Banco e Pix pelo celular</div>
+        <p class="curso-card-resumo">Sem precisar ir à agência! Veja como consultar seu saldo, pagar contas e fazer Pix direto pelo celular, com toda a segurança.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre compras online" onclick="abrirExplicacao('compras')" onkeydown="if(event.key==='Enter')abrirExplicacao('compras')">
+      <div class="curso-card-header" style="background:#e8f5ee;"><span class="curso-card-emoji">🛒</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Indo mais longe</div>
+        <div class="curso-card-title">Comprar pela internet</div>
+        <p class="curso-card-resumo">Dá para fazer compras sem sair de casa e receber tudo na porta! Aprenda a escolher produtos, comparar preços e comprar com segurança.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SEÇÃO AVANÇADO -->
+<section class="cursos-section alt-bg">
+  <div class="section-tag">Para explorar mais</div>
+  <h2 class="section-title">Mais recursos digitais</h2>
+  <p class="section-desc" style="margin-bottom:0">Toque em qualquer cartão para aprender mais sobre o assunto.</p>
+  <div class="curso-grid">
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre e-mail e redes sociais" onclick="abrirExplicacao('email')" onkeydown="if(event.key==='Enter')abrirExplicacao('email')">
+      <div class="curso-card-header" style="background:#fce8f3;"><span class="curso-card-emoji">📧</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para explorar mais</div>
+        <div class="curso-card-title">E-mail e redes sociais</div>
+        <p class="curso-card-resumo">Ter um e-mail é como ter uma caixa de correio digital. E o Facebook e o Instagram permitem ver fotos e notícias de quem você gosta. Veja como funciona tudo isso.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre entretenimento digital" onclick="abrirExplicacao('entretenimento')" onkeydown="if(event.key==='Enter')abrirExplicacao('entretenimento')">
+      <div class="curso-card-header" style="background:#e8f0fe;"><span class="curso-card-emoji">🎵</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para explorar mais</div>
+        <div class="curso-card-title">Música, filmes e vídeos</div>
+        <p class="curso-card-resumo">O celular pode ser uma televisão, um rádio e um cinema! Descubra como assistir filmes, ouvir músicas e até colocar vídeos na tela grande da sua TV.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="curso-card" tabindex="0" role="button" aria-label="Saiba mais sobre saúde digital" onclick="abrirExplicacao('saude')" onkeydown="if(event.key==='Enter')abrirExplicacao('saude')">
+      <div class="curso-card-header" style="background:#fff3e0;"><span class="curso-card-emoji">🏥</span></div>
+      <div class="curso-card-body">
+        <div class="curso-card-nivel">Para explorar mais</div>
+        <div class="curso-card-title">Saúde pelo celular</div>
+        <p class="curso-card-resumo">Você sabia que pode marcar consultas, ver resultados de exames e até falar com um médico pelo celular? Veja como cuidar da sua saúde de forma mais prática.</p>
+        <div class="curso-card-cta">
+          <span class="curso-card-cta-text">Toque para saber mais</span>
+          <span class="curso-card-cta-arrow">→</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TELA DE EXPLICAÇÃO (cobre a tela toda) -->
+<div class="explicacao-overlay" id="expOverlay" role="dialog" aria-modal="true" aria-labelledby="expTitulo">
+  <div class="exp-topbar">
+    <button class="btn-voltar" onclick="fecharExplicacao()" aria-label="Voltar">← Voltar</button>
+    <span class="exp-topbar-nome" id="expTopbarNome"></span>
+  </div>
+  <div class="exp-hero">
+    <div class="exp-emoji-grande" id="expEmoji"></div>
+    <div class="exp-hero-texto">
+      <div class="exp-nivel-badge" id="expNivel"></div>
+      <h1 class="exp-titulo" id="expTitulo"></h1>
+      <p class="exp-intro" id="expIntro"></p>
+    </div>
+  </div>
+  <div class="exp-conteudo">
+    <h2 id="expSubtitulo"></h2>
+    <div class="exp-topicos" id="expTopicos"></div>
+  </div>
+  <div class="exp-rodape">
+    <p>Quer aprender isso com um professor, ao seu ritmo, de graça?</p>
+    <a href="contato.html" class="btn-participar">📋 Quero participar</a>
+  </div>
+</div>
+
+<script>
+const assuntos = {
+  celular: {
+    emoji: '📱', bg: '#e8f5ee',
+    nivel: 'Para começar',
+    titulo: 'Como usar o celular',
+    intro: 'O celular é uma ferramenta poderosa que cabe na palma da mão. Não precisa ter medo — cada função foi pensada para ser simples. Abaixo explicamos como funciona cada coisa.',
+    subtitulo: '📖 O que você vai descobrir aqui',
+    topicos: [
+      { titulo: 'Ligar, desligar e reiniciar o celular', desc: 'O celular tem um botão na lateral, geralmente chamado de botão de energia. Para ligá-lo, basta pressionar esse botão por alguns segundos. Para desligar, segure o mesmo botão até aparecer uma mensagem na tela pedindo confirmação. Reiniciar (desligar e ligar novamente) resolve muitos probleminhas do aparelho.' },
+      { titulo: 'Ajustar o volume, o brilho e o tamanho da letra', desc: 'Os botões de volume ficam na lateral do celular. Apertar o de cima aumenta o som; o de baixo diminui. O brilho da tela pode ser ajustado puxando o dedo de cima para baixo na tela — aparece um controle deslizante. Para letras maiores, vá em Configurações > Acessibilidade > Tamanho da fonte.' },
+      { titulo: 'Navegar pela tela com o dedo', desc: 'A tela do celular responde ao toque. Um toque rápido abre um aplicativo ou seleciona algo. Deslizar o dedo para cima ou para baixo rola a página. Juntar dois dedos na tela e afastá-los aumenta o tamanho do texto ou da imagem — e juntar de volta diminui.' },
+      { titulo: 'Abrir e fechar aplicativos', desc: 'Os aplicativos (ou "apps") são como pequenos programas. Cada ícone colorido na tela representa um. Toque nele para abrir. Para voltar à tela inicial, toque no botão de casinha ou deslize de baixo para cima. Para fechar um app completamente, pressione o botão de quadradinhos e arraste o app para o lado.' },
+      { titulo: 'Conectar ao Wi-Fi', desc: 'Wi-Fi é a internet sem fio que existe em casa, em cafés e em muitos lugares. Para se conectar: vá em Configurações > Wi-Fi, ligue o Wi-Fi, escolha o nome da sua rede e coloque a senha (se houver). Quando conectado, aparece um símbolo de leque no topo da tela.' },
+      { titulo: 'Tirar fotos e gravar vídeos', desc: 'Abra o aplicativo Câmera (geralmente há um ícone de câmera na tela). Aponte o celular para o que quer fotografar e toque no botão redondo branco para tirar a foto. Para gravar um vídeo, toque na opção "Vídeo" e aperte o botão vermelho para iniciar e parar a gravação.' }
+    ]
+  },
+  whatsapp: {
+    emoji: '💬', bg: '#fef3e2',
+    nivel: 'Para começar',
+    titulo: 'WhatsApp e videochamadas',
+    intro: 'O WhatsApp é o aplicativo de mensagens mais usado no Brasil. Com ele você pode conversar por texto, mandar áudios e até ver o rosto da família em tempo real, de qualquer lugar do país.',
+    subtitulo: '📖 Como funciona cada parte',
+    topicos: [
+      { titulo: 'O que é o WhatsApp e como instalar', desc: 'O WhatsApp é um aplicativo gratuito para conversar. Para instalá-lo, abra a loja de aplicativos do seu celular (Play Store no Android ou App Store no iPhone), pesquise "WhatsApp" e toque em "Instalar". Depois, abra o app, coloque seu número de telefone e siga as instruções na tela.' },
+      { titulo: 'Mandar e receber mensagens de texto', desc: 'No WhatsApp, toque no nome de um contato para abrir a conversa. Na parte de baixo há uma caixa onde você escreve a mensagem. Depois de escrever, toque na setinha verde para enviar. As mensagens chegam quase na hora. Quando aparecem dois tiques azuis, o outro lado já leu.' },
+      { titulo: 'Gravar e ouvir áudios (mensagem de voz)', desc: 'Prefere falar do que digitar? Segure o ícone do microfone (🎤) que fica ao lado da caixa de texto. Fale o que quiser e solte o dedo para enviar. Para ouvir um áudio que recebeu, toque no botão de play (▶️) na mensagem.' },
+      { titulo: 'Fazer uma videochamada', desc: 'Abra a conversa com a pessoa que quer chamar. No canto superior direito há ícones de telefone e de câmera. Toque no ícone de câmera para iniciar uma videochamada. Quando a pessoa atender, você vê o rosto dela na tela e ela vê o seu. Para encerrar, toque no botão vermelho.' },
+      { titulo: 'Enviar fotos e vídeos', desc: 'Dentro de uma conversa, toque no ícone de clipe de papel (📎). Aparecerão opções: Galeria (para enviar uma foto que já está no celular) ou Câmera (para tirar uma foto na hora). Escolha a foto ou vídeo desejado e toque em enviar.' },
+      { titulo: 'Criar um grupo com família ou amigos', desc: 'Para criar um grupo, toque nos três pontinhos (⋮) no canto superior direito do WhatsApp, depois em "Novo grupo". Selecione as pessoas que quer incluir, dê um nome para o grupo (por exemplo, "Família Silva") e pronto. Todos no grupo veem as mensagens enviadas.' }
+    ]
+  },
+  fotos: {
+    emoji: '📷', bg: '#fce8f3',
+    nivel: 'Para começar',
+    titulo: 'Tirar e guardar fotos',
+    intro: 'O celular tem uma câmera muito boa — e é bem fácil de usar. Com ela você pode guardar momentos especiais, compartilhar com a família e nunca mais perder uma boa recordação.',
+    subtitulo: '📖 Passo a passo com a câmera',
+    topicos: [
+      { titulo: 'Como abrir a câmera e tirar uma foto', desc: 'Procure o ícone de câmera na tela do celular e toque nele para abrir. A tela vira uma janela — você verá o que está na frente do celular. Aponte para o que quer fotografar e toque no botão redondo grande (geralmente branco ou cinza) para tirar a foto. A imagem é salva automaticamente.' },
+      { titulo: 'Dicas para tirar fotos bonitas', desc: 'Para uma boa foto, certifique-se de que há bastante luz. Prefira fotografar perto de uma janela ou ao ar livre. Segure o celular firme para não sair tremido. Se for fotografar uma pessoa, peça para ela ficar de frente para a luz. Toque na tela sobre o rosto da pessoa para focar nela.' },
+      { titulo: 'Onde ficam suas fotos guardadas', desc: 'Toda foto tirada fica salva em um aplicativo chamado "Galeria" ou "Fotos". Procure esse ícone na tela do celular — geralmente tem a imagem de uma flor ou de uma montanha. Lá estão todas as suas fotos organizadas por data.' },
+      { titulo: 'Organizar fotos em álbuns', desc: 'Dentro do aplicativo de fotos, você pode criar álbuns para organizar melhor — por exemplo, um álbum chamado "Família", outro "Viagens". Para criar um álbum, procure a opção "Álbuns" no menu de baixo e depois "Criar álbum". Dê um nome e selecione as fotos que quer colocar.' },
+      { titulo: 'Mandar uma foto pelo WhatsApp', desc: 'Abra o WhatsApp e entre na conversa com quem quer enviar. Toque no ícone de clipe (📎) e escolha "Galeria". Aparecerão suas fotos. Toque na que quer enviar e depois toque em "Enviar". A pessoa receberá a foto em segundos.' },
+      { titulo: 'Guardar fotos na nuvem para não perder', desc: 'A "nuvem" é um espaço de armazenamento seguro na internet. Se o celular quebrar ou for perdido, suas fotos ficam guardadas lá. O Google Fotos (em celulares Android) e o iCloud (em iPhones) fazem isso automaticamente quando você está conectado ao Wi-Fi.' }
+    ]
+  },
+  internet: {
+    emoji: '🌐', bg: '#e8f0fe',
+    nivel: 'Indo mais longe',
+    titulo: 'Navegar na internet com segurança',
+    intro: 'A internet é como uma biblioteca enorme — tem de tudo lá dentro. Mas assim como na vida real, é preciso ter cuidado com certas situações. Aqui você aprende a usar a internet bem e a se proteger.',
+    subtitulo: '📖 Como se orientar na internet',
+    topicos: [
+      { titulo: 'Como pesquisar no Google', desc: 'O Google é como um assistente que responde qualquer pergunta. Abra o aplicativo Google ou o navegador do celular (Chrome, por exemplo) e digite o que quer saber na barra de pesquisa. Por exemplo: "Como tomar remédio X" ou "Previsão do tempo hoje". Toque em "Pesquisar" e aparecerão várias respostas.' },
+      { titulo: 'Como saber se um site é confiável', desc: 'Sites de governo terminam em ".gov.br" (como gov.br, inss.gov.br). Sites de empresas sérias têm um cadeado 🔒 ao lado do endereço. Desconfie de sites com erros de português, endereços estranhos ou que pedem muita informação pessoal sem explicação.' },
+      { titulo: 'Reconhecer golpes e mensagens falsas', desc: 'Golpistas enviam mensagens dizendo que você ganhou um prêmio, que sua conta foi bloqueada ou que tem uma dívida — tudo para te enganar. Nunca clique em links desconhecidos. Nunca passe sua senha, número de cartão ou código de SMS para ninguém. Em dúvida, não clique.' },
+      { titulo: 'Criar senhas seguras', desc: 'Uma boa senha tem letras maiúsculas, minúsculas, números e símbolos — por exemplo: "Rosa@2024". Evite usar datas de aniversário ou nomes de familiares. Não use a mesma senha em vários lugares. Anote suas senhas em um caderninho guardado em lugar seguro.' },
+      { titulo: 'Proteger seus dados pessoais', desc: 'Não publique na internet seu CPF, número de banco, endereço completo ou senha. Nas redes sociais, configure para que apenas amigos vejam suas informações. Quando terminar de usar o celular em computadores de outra pessoa, sempre saia da sua conta (procure "Sair" ou "Desconectar").' },
+      { titulo: 'Usar serviços do governo pela internet', desc: 'Muitos serviços que antes precisavam de fila podem ser feitos pelo celular. O site gov.br centraliza serviços como INSS, CPF, carteira de trabalho digital e muito mais. Para acessar, você precisará criar um login no Gov.br — peça ajuda da nossa equipe se precisar.' }
+    ]
+  },
+  banco: {
+    emoji: '💳', bg: '#fff3e0',
+    nivel: 'Indo mais longe',
+    titulo: 'Banco e Pix pelo celular',
+    intro: 'O banco pelo celular elimina filas e economiza seu tempo. Você pode ver seu saldo, pagar contas e transferir dinheiro com total segurança, de qualquer lugar e a qualquer hora.',
+    subtitulo: '📖 Entenda como funciona',
+    topicos: [
+      { titulo: 'O que é o aplicativo do banco', desc: 'Cada banco tem seu próprio aplicativo gratuito. Você instala no celular, entra com seu número de agência, conta e senha, e acessa tudo que faria na agência. Os principais bancos brasileiros têm apps: Banco do Brasil, Caixa, Bradesco, Itaú, Nubank, entre outros.' },
+      { titulo: 'Ver saldo e extrato pelo celular', desc: 'Depois de entrar no app do banco, procure as opções "Saldo" ou "Extrato". O saldo mostra quanto dinheiro você tem agora. O extrato mostra um histórico de tudo que entrou e saiu da conta nos últimos dias ou meses. Útil para acompanhar seus gastos.' },
+      { titulo: 'O que é o Pix e como funciona', desc: 'O Pix é uma forma de transferir dinheiro na hora, a qualquer dia e horário, até em fins de semana e feriados. É gratuito para pessoas físicas. Para receber, você compartilha sua chave Pix (pode ser o CPF, telefone ou e-mail). Para enviar, você digita a chave da outra pessoa.' },
+      { titulo: 'Pagar contas e boletos pelo celular', desc: 'No app do banco, procure "Pagar" ou "Pagar boleto". Você pode digitar o código de barras que está na conta ou apontar a câmera do celular para o código (como se fosse ler um código QR). O sistema lê as informações e você só precisa confirmar o pagamento.' },
+      { titulo: 'Como se proteger de golpes financeiros', desc: 'Seu banco NUNCA pede senha, código de SMS ou dados do cartão por telefone ou mensagem. Se alguém ligar dizendo ser do banco e pedir essas informações, desligue e ligue direto para o número do banco que está no verso do seu cartão. Nunca transfira dinheiro sob pressão.' },
+      { titulo: 'Configurar alertas de segurança', desc: 'A maioria dos apps bancários permite ativar notificações que avisam toda vez que entra ou sai dinheiro da conta. Isso ajuda a perceber rapidamente qualquer movimentação estranha. Procure em Configurações > Notificações dentro do app do banco.' }
+    ]
+  },
+  compras: {
+    emoji: '🛒', bg: '#e8f5ee',
+    nivel: 'Indo mais longe',
+    titulo: 'Comprar pela internet',
+    intro: 'Fazer compras pela internet é muito prático — você escolhe o produto com calma, compara preços e recebe em casa. Com os cuidados certos, é tão seguro quanto comprar numa loja.',
+    subtitulo: '📖 Como comprar sem complicação',
+    topicos: [
+      { titulo: 'O que são os marketplaces (lojas online)', desc: 'Sites como Mercado Livre, Amazon, Shopee e Magazine Luiza são grandes lojas virtuais. Você pesquisa o produto desejado, vê as fotos, o preço e as avaliações de quem já comprou. É como um shopping dentro do celular, disponível 24 horas.' },
+      { titulo: 'Como comparar preços antes de comprar', desc: 'Não compre no primeiro site que aparecer. Pesquise o mesmo produto em diferentes lojas. No Google, você pode digitar o nome do produto e comparar os preços que aparecem. Olhe também se o frete está incluso ou não — isso pode mudar bastante o valor final.' },
+      { titulo: 'Como saber se uma loja online é confiável', desc: 'Leia as avaliações de outros compradores — procure a seção de "Comentários" ou "Avaliações" do produto. Lojas com muitas avaliações positivas são mais confiáveis. Prefira lojas conhecidas. Se o preço estiver muito abaixo do normal, desconfie — pode ser golpe.' },
+      { titulo: 'Finalizar a compra com segurança', desc: 'Na hora de pagar, você pode usar o Pix (mais rápido), boleto bancário ou cartão de crédito/débito. Nunca faça depósito direto na conta de um vendedor desconhecido. Sempre compre por dentro das plataformas (Mercado Livre, Amazon etc.) que têm proteção para o comprador.' },
+      { titulo: 'Acompanhar a entrega do produto', desc: 'Depois de comprar, você receberá um código de rastreamento por e-mail ou no app da loja. Com esse código você consegue ver onde o pacote está e prever a data de entrega. Lembre-se de colocar um endereço completo e correto no momento da compra.' },
+      { titulo: 'O que fazer se o produto vier com problema', desc: 'Se o produto chegar diferente do anunciado ou com defeito, você tem direito de devolver. Entre em contato com a loja pelo aplicativo ou site onde comprou. Guarde a caixa e a nota fiscal até ter certeza que está satisfeito. O prazo para reclamar é geralmente 7 dias.' }
+    ]
+  },
+  email: {
+    emoji: '📧', bg: '#fce8f3',
+    nivel: 'Para explorar mais',
+    titulo: 'E-mail e redes sociais',
+    intro: 'O e-mail é como uma carta digital — você envia e recebe mensagens para qualquer pessoa no mundo. Já o Facebook e o Instagram permitem ver fotos, notícias e se conectar com quem você gosta.',
+    subtitulo: '📖 Entenda cada ferramenta',
+    topicos: [
+      { titulo: 'O que é um e-mail e para que serve', desc: 'O e-mail é um endereço eletrônico, como "mariasilva@gmail.com". Ele funciona como uma caixa de correio digital: você recebe mensagens de amigos, médicos, bancos, lojas, e pode responder e enviar novas mensagens. Também é necessário para criar contas em outros serviços.' },
+      { titulo: 'Como criar uma conta de e-mail (Gmail)', desc: 'O Gmail, do Google, é o e-mail mais usado no Brasil. Para criar uma conta, acesse o site gmail.com ou abra o aplicativo Gmail. Toque em "Criar conta" e siga os passos: escolha um nome de usuário (como mariajose), uma senha e confirme. Em alguns minutos sua conta estará pronta.' },
+      { titulo: 'Enviar e receber e-mails', desc: 'Para enviar um e-mail, toque no ícone de lápis (✏️) ou "Escrever". Digite o endereço de e-mail de quem vai receber, um assunto e a mensagem. Toque em "Enviar" (ícone de avião de papel). Para ver e-mails recebidos, toque em "Caixa de entrada" — lá ficam todas as mensagens.' },
+      { titulo: 'O que é o Facebook e como funciona', desc: 'O Facebook é uma rede social onde você cria um perfil com seu nome e foto. Você pode adicionar amigos e familiares, ver as fotos e novidades que eles postam, comentar e curtir. É um jeito de ficar por dentro da vida de quem você gosta, mesmo estando longe.' },
+      { titulo: 'O que é o Instagram', desc: 'O Instagram é uma rede social focada em fotos e vídeos. As pessoas postam imagens do dia a dia, viagens, receitas, natureza. Você pode "seguir" perfis que te interessam e curtir as fotos com um coração. É muito visual e fácil de navegar — só rolar a tela para baixo para ver novas publicações.' },
+      { titulo: 'Cuidados com privacidade nas redes sociais', desc: 'Configure seu perfil como privado (vá em Configurações > Privacidade > Conta Privada) para que apenas pessoas que você aprovou possam ver suas fotos. Não aceite pedido de amizade de desconhecidos. Nunca compartilhe documentos, senhas ou dados bancários nas redes.' }
+    ]
+  },
+  entretenimento: {
+    emoji: '🎵', bg: '#e8f0fe',
+    nivel: 'Para explorar mais',
+    titulo: 'Música, filmes e vídeos',
+    intro: 'Seu celular pode ser uma televisão, um rádio, um cinema e uma biblioteca de música. Tudo isso na palma da mão, de graça ou por um custo bem pequeno. Veja como aproveitar!',
+    subtitulo: '📖 Como usar cada recurso',
+    topicos: [
+      { titulo: 'Assistir vídeos no YouTube', desc: 'O YouTube é um site (e aplicativo) com milhões de vídeos gratuitos. Há receitas, notícias, músicas, missa ao vivo, shows, documentários e muito mais. Abra o aplicativo YouTube, pesquise o que quer ver e toque para assistir. É de graça e não precisa criar conta para ver a maioria dos vídeos.' },
+      { titulo: 'Ouvir músicas pelo celular', desc: 'O YouTube Music e o Spotify são aplicativos de música. No YouTube Music, a versão básica é gratuita. Pesquise o nome da música ou cantor e ouça à vontade. Para ouvir sem precisar de internet, é preciso a versão paga — mas pelo Wi-Fi de casa funciona muito bem de graça.' },
+      { titulo: 'Assistir filmes e séries em streaming', desc: 'Streaming é como uma locadora que funciona pela internet. O Netflix, Globoplay, Prime Video são exemplos. Alguns têm versões gratuitas. O Globoplay, por exemplo, tem muitas novelas e programas da Globo de graça. Basta criar uma conta e começar a assistir.' },
+      { titulo: 'Ouvir rádio e podcasts pelo celular', desc: 'Você pode ouvir sua rádio preferida pelo celular sem precisar de rádio físico. Procure aplicativos como "Rádio Brasil Online" ou pesquise o nome da rádio no YouTube. Podcast é como um programa de rádio gravado sobre qualquer assunto. O Spotify tem muitos podcasts gratuitos.' },
+      { titulo: 'Conectar o celular à televisão', desc: 'É possível "jogar" a imagem do celular para a tela da TV. Se a TV for Smart TV, procure o nome da sua rede Wi-Fi nas opções da TV e conecte. Outra opção é um aparelho chamado Chromecast (vendido em lojas de eletrônicos) que fica plugado na TV e recebe o sinal do celular.' },
+      { titulo: 'Descobrir conteúdos do seu interesse', desc: 'No YouTube, após assistir alguns vídeos, o aplicativo começa a sugerir outros parecidos. Se gosta de culinária, receitas aparecerão. Se gosta de notícias, jornal. De música sertaneja, shows e clipes. Basta usar e o aplicativo vai aprendendo o que você gosta.' }
+    ]
+  },
+  saude: {
+    emoji: '🏥', bg: '#fff3e0',
+    nivel: 'Para explorar mais',
+    titulo: 'Saúde pelo celular',
+    intro: 'O celular pode ajudar muito na hora de cuidar da saúde. Você consegue marcar consultas, ver exames, acessar sua carteira de vacinação e até lembrar de tomar remédio — tudo sem sair de casa.',
+    subtitulo: '📖 O que você pode fazer pelo celular',
+    topicos: [
+      { titulo: 'O que é o Meu SUS Digital', desc: 'O Meu SUS Digital é um aplicativo gratuito do governo federal. Nele ficam seus dados de saúde do SUS: histórico de consultas, vacinas tomadas, exames realizados e receitas médicas. Para acessar, você precisa de um login no Gov.br. Nossa equipe pode ajudar você a criar esse acesso.' },
+      { titulo: 'Agendar consultas e exames online', desc: 'Muitas UBSs (Unidades Básicas de Saúde) e clínicas permitem agendamento pelo telefone, WhatsApp ou pelo site da prefeitura. Você evita a fila e já sabe o dia e horário com antecedência. Pesquise no Google o nome da sua unidade de saúde + "agendamento online".' },
+      { titulo: 'Ver resultados de exames pelo celular', desc: 'Laboratórios como Fleury, Dasa, e muitos outros enviam os resultados dos exames por e-mail ou têm um aplicativo. Você coloca o código impresso no papel do laboratório ou acessa com seu CPF e senha. Assim não precisa ir buscar o papel físico.' },
+      { titulo: 'Acessar sua carteira de vacinação digital', desc: 'No aplicativo Meu SUS Digital, na aba "Vacinas", ficam registradas todas as vacinas que você tomou pelo SUS, incluindo as de COVID-19. Você pode mostrar essa tela para médicos, hospitais ou quando for viajar. É possível também imprimir o comprovante.' },
+      { titulo: 'Programar lembretes para tomar remédio', desc: 'O celular tem um aplicativo de alarme (relógio). Você pode configurar um alarme que toca todo dia no horário que precisa tomar o remédio. Também há aplicativos específicos como o Medisafe, que lembram os horários e até registram os remédios que você usa.' },
+      { titulo: 'Telemedicina: consulta médica pelo celular', desc: 'Alguns planos de saúde e aplicativos oferecem consulta com médico por videochamada. Você fica em casa, fala com o médico pela tela e ele pode receitar medicamentos que chegam por e-mail ou no aplicativo. Útil para dúvidas rápidas ou dificuldade de se locomover.' }
+    ]
+  }
+};
+
+function abrirExplicacao(id) {
+  const a = assuntos[id];
+  if (!a) return;
+
+  document.getElementById('expTopbarNome').textContent = a.titulo;
+  document.getElementById('expEmoji').textContent = a.emoji;
+  document.getElementById('expEmoji').style.background = a.bg;
+  document.getElementById('expNivel').textContent = a.nivel;
+  document.getElementById('expTitulo').textContent = a.titulo;
+  document.getElementById('expIntro').textContent = a.intro;
+  document.getElementById('expSubtitulo').textContent = a.subtitulo;
+
+  document.getElementById('expTopicos').innerHTML = a.topicos.map((t, i) => `
+    <div class="exp-topico" style="animation-delay:${.15 + i * .07}s">
+      <div class="exp-topico-num">${i + 1}</div>
+      <div class="exp-topico-corpo">
+        <h4>${t.titulo}</h4>
+        <p>${t.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  const overlay = document.getElementById('expOverlay');
+  overlay.classList.add('open');
+  overlay.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharExplicacao() {
+  document.getElementById('expOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fecharExplicacao();
+});
+</script>
+
+<section style="text-align:center;background:var(--green);padding:5rem 5vw;">
+  
+  <h2 style="font-family:Fraunces,serif;font-size:2rem;font-weight:800;color:#fff;margin-bottom:1rem;">Inclusão digital para viver o presente sem limites! </h2>
+  <p style="color:rgba(255,255,255,.8);margin-bottom:2rem;font-size:1rem;"></p>
+  
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="logo"><div class="logo-icon">💙</div><div class="logo-text"><strong>Inclui+</strong><span>Nunca é tarde para aprender</span></div></div><p class="footer-tagline">Conectando gerações e transformando<br>vidas através da educação digital.</p></div>
+    <div><h5>Navegação</h5><ul><li><a href="index.html">Início</a></li><li><a href="sobre.html">Sobre nós</a></li><li><a href="cursos.html">Cursos</a></li><li><a href="oficinas.html">Oficinas</a></li><li><a href="eventos.html">Eventos</a></li></ul></div>
+    <div><h5>Suporte</h5><ul><li><a href="contato.html">Contato</a></li><li><a href="contato.html">Perguntas frequentes</a></li><li><a href="#">Acessibilidade</a></li><li><a href="#">Política de privacidade</a></li></ul></div>
+    <div><h5>Contato</h5><ul><li><a href="tel:+5511999990000">📞 (11) 9 9999-0000</a></li><li><a href="#">💬 WhatsApp</a></li><li><a href="mailto:contato@saberdigital.com.br">📧 contato@saberdigital.com.br</a></li><li><a href="#">📍 Rio de Janeiro, RJ</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Inclui+. Todos os direitos reservados.</span><span></span></div>
+</footer>
+</body>
+</html>
